@@ -1,0 +1,214 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style: none;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: rgb(0, 0, 0);
+    color: #ffffff;
+    font-size: 12px;
+    overflow: hidden;
+}
+
+header {
+    position: fixed;
+    width: 100vw;
+    left: 45%;
+    transform: translateX(-50%);
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1fr 600px;
+    gap: 100px;
+    z-index: 2;
+
+    & img {
+        width: 290px;
+    }
+}
+
+section {
+    background-image: radial-gradient(circle at top, #b529f6, #000000);
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+
+    & .list {
+        width: 80vw;
+        height: 100%;
+        margin: auto;
+        position: relative;
+
+        & .item {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+
+            /* 🔥 IMAGEM MAIOR + ANIMAÇÃO SUAVE */
+            & .maquiagem-img {
+                position: absolute;
+                top: 45%;
+                left: 50%;
+                transform: translate(-50%, -50%) scale(0.8);
+                width: 110%; /* AUMENTEI AQUI */
+                display: flex;
+                justify-content: center;
+                transition: all 0.8s ease;
+
+                & img {
+                    width: 100%;
+                    filter: drop-shadow(0 30px 40px rgba(0,0,0,0.6));
+                    transition: transform 0.8s ease;
+                }
+
+                &::before {
+                    content: '';
+                    position: absolute;
+                    width: 120%;
+                    height: 120px;
+                    top: 100%;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background: radial-gradient(circle, rgba(219,198,224,0.5), transparent);
+                    filter: blur(50px);
+                }
+            }
+
+            /* 🔥 TEXTO PROFISSIONAL CENTRALIZADO */
+            & .content {
+                position: absolute;
+                top: 72%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+                text-align: center;
+
+                & h2 {
+                    font-size: 6em;
+                    font-family: "League Gothic", sans-serif;
+                    letter-spacing: 3px;
+                    opacity: 0;
+                    transform: translateY(40px);
+                    transition: all 0.8s ease;
+                }
+
+                & .description {
+                    max-width: 500px;
+                    opacity: 0;
+                    transform: translateY(30px);
+                    transition: all 0.8s ease 0.2s;
+                }
+
+                & .information {
+                    opacity: 0;
+                    transform: translateY(30px);
+                    transition: all 0.8s ease 0.4s;
+                }
+            }
+        }
+
+        /* 🔥 ITEM ATIVO */
+        & .active {
+            opacity: 1;
+            transform: translateX(0);
+
+            & .maquiagem-img {
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            & .content {
+                & h2 {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+
+                & .description {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+
+                & .information {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        }
+    }
+
+    .arrows {
+        width: 80vw;
+        position: absolute;
+        top: 80%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        justify-content: space-between;
+
+        & button {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+
+            & img {
+                width: 30px;
+            }
+
+            &:hover {
+                background-color: #6A0DAD;
+                transform: scale(1.1);
+            }
+        }
+
+        & button:nth-child(1) img {
+            transform: scale(-1);
+        }
+    }
+
+    .indicators {
+        position: absolute;
+        bottom: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+
+        & .number {
+            font-size: 5em;
+            font-family: "League Gothic", sans-serif;
+            letter-spacing: 5px;
+        }
+
+        & ul {
+            display: flex;
+            gap: 10px;
+
+            & li {
+                width: 50px;
+                height: 5px;
+                background-color: rgba(255,255,255,0.2);
+                border-radius: 5px;
+                transition: 0.4s;
+            }
+
+            & .active {
+                background-color: #fe079b;
+                width: 70px;
+            }
+        }
+    }
+}
